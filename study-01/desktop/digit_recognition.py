@@ -1,5 +1,6 @@
+# Created: 2026-01-12
 """
-Handwritten Digit Recognition Application
+Handwritten Digit Recognition Application - Desktop Version
 Uses a CNN trained on MNIST dataset with a Tkinter GUI for drawing digits.
 Built with PyTorch.
 
@@ -184,8 +185,9 @@ class CNN(nn.Module):
 class DigitRecognitionModel:
     """Model handler for digit recognition trained on MNIST dataset."""
 
-    def __init__(self, model_path='digit_model.pth'):
+    def __init__(self, model_path='digit_model.pth', data_path='../data'):
         self.model_path = model_path
+        self.data_path = data_path
         self.device = torch.device('cuda' if torch.cuda.is_available() else 'cpu')
         self.model = CNN().to(self.device)
 
@@ -210,14 +212,14 @@ class DigitRecognitionModel:
 
         # Load base datasets
         base_train_dataset = datasets.MNIST(
-            root='./data',
+            root=self.data_path,
             train=True,
             download=True,
             transform=base_transform
         )
 
         test_dataset = datasets.MNIST(
-            root='./data',
+            root=self.data_path,
             train=False,
             download=True,
             transform=test_transform
@@ -327,7 +329,7 @@ class DigitRecognitionApp:
 
         # Create main window
         self.root = tk.Tk()
-        self.root.title("Handwritten Digit Recognition")
+        self.root.title("Handwritten Digit Recognition - Desktop")
         self.root.resizable(False, False)
 
         # Create PIL image for drawing
@@ -539,7 +541,7 @@ class DigitRecognitionApp:
 def main():
     """Main function to run the digit recognition application."""
     print("=" * 50)
-    print("Handwritten Digit Recognition")
+    print("Handwritten Digit Recognition - Desktop Version")
     print("=" * 50)
 
     # Initialize model
